@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDN vs Local Demo — Local</title>
+  <!-- normalize.css local copy -->
+  <link rel="stylesheet" href="/assets/css/normalize.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Yerel Kaynak — jQuery</h1>
+    <p>Bu sayfa jQuery'yi yerel (sunucudan) yükler.</p>
+
+    <section id="cards" class="grid"></section>
+
+    <footer>
+      <p>Sayfa: <strong>Yerel Sürüm</strong></p>
+    </footer>
+  </main>
+
+  <script>
+    function renderCards(count) {
+      const cards = document.getElementById('cards');
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= count; i++) {
+        const c = document.createElement('div');
+        c.className = 'card';
+        const h = document.createElement('h3');
+        h.textContent = `Kart ${i}`;
+        const p = document.createElement('p');
+        p.textContent = 'Örnek içerik';
+        c.appendChild(h);
+        c.appendChild(p);
+        frag.appendChild(c);
+      }
+      cards.appendChild(frag);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards(24);
+      const t = performance.now();
+      console.log('DOMContentLoaded, t(ms)=', Math.round(t));
+    });
+  </script>
+</body>
+</html>
